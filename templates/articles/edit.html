@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Редактирование статьи</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label>Название статьи</label>
+        <input type="text" name="title" class="form-control" value="{{ article.title }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Аннотация</label>
+        <textarea name="abstract" class="form-control" rows="3">{{ article.abstract }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Ключевые слова</label>
+        <input type="text" name="keywords" class="form-control" value="{{ article.keywords }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Язык</label>
+        <input type="text" name="language" class="form-control" value="{{ article.language }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Дата публикации</label>
+        <input type="date" name="publication_date" class="form-control" value="{{ article.publication_date }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Ссылка на полный текст</label>
+        <input type="text" name="full_text_link" class="form-control" value="{{ article.full_text_link }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Количество страниц</label>
+        <input type="number" name="pages" class="form-control" value="{{ article.pages }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Выпуск журнала</label>
+        <select name="issue_id" class="form-control" required>
+            {% for issue in issues %}
+            <option value="{{ issue.id }}" {% if issue.id == article.issue_id %}selected{% endif %}>
+                {{ issue.journal.name }} - №{{ issue.number }} ({{ issue.year }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Авторы (зажмите Ctrl для выбора нескольких)</label>
+        <select name="author_ids" class="form-control" multiple>
+            {% for author in authors %}
+            <option value="{{ author.id }}" {% if author in article.authors %}selected{% endif %}>
+                {{ author.last_name }} {{ author.first_name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Тематики (зажмите Ctrl для выбора нескольких)</label>
+        <select name="topic_ids" class="form-control" multiple>
+            {% for topic in topics %}
+            <option value="{{ topic.id }}" {% if topic in article.topics %}selected{% endif %}>
+                {{ topic.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">💾 Сохранить изменения</button>
+    <a href="/article/{{ article.id }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

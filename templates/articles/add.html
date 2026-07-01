@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Добавление статьи</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Название статьи</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Аннотация</label>
+        <textarea name="abstract" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ключевые слова</label>
+        <input type="text" name="keywords" class="form-control" placeholder="через запятую">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Язык</label>
+        <input type="text" name="language" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Дата публикации</label>
+        <input type="date" name="publication_date" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ссылка на полный текст</label>
+        <input type="text" name="full_text_link" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Количество страниц</label>
+        <input type="number" name="pages" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Выпуск журнала</label>
+        <select name="issue_id" class="form-select" required>
+            <option value="">Выберите выпуск</option>
+            {% for issue in issues %}
+            <option value="{{ issue.id }}">{{ issue.journal.name }} - №{{ issue.number }} ({{ issue.year }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Авторы</label>
+        <select name="author_ids" class="form-select" multiple>
+            {% for author in authors %}
+            <option value="{{ author.id }}">{{ author.last_name }} {{ author.first_name }}</option>
+            {% endfor %}
+        </select>
+        <small class="text-muted">Зажмите Ctrl для выбора нескольких авторов</small>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Тематики</label>
+        <select name="topic_ids" class="form-select" multiple>
+            {% for topic in topics %}
+            <option value="{{ topic.id }}">{{ topic.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Сохранить</button>
+    <a href="/articles" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5">
+        <h1>📚 Библиотечный каталог статей</h1>
+        <p class="lead">Система учёта научных и технических публикаций</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>{{ articles_count }}</h3>
+                <p class="text-muted">Статей</p>
+                <a href="/articles" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>{{ authors_count }}</h3>
+                <p class="text-muted">Авторов</p>
+                <a href="/authors" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3>{{ journals_count }}</h3>
+                <p class="text-muted">Журналов</p>
+                <a href="/journals" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">Быстрый поиск</div>
+            <div class="card-body">
+                <form action="/search" method="GET">
+                    <div class="input-group">
+                        <input type="text" name="keyword" class="form-control" placeholder="Введите ключевое слово...">
+                        <button type="submit" class="btn btn-success">Найти</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <h3>{{ article.title }}</h3>
+        <div>
+            <a href="/article/edit/{{ article.id }}" class="btn btn-warning btn-sm">✏️ Редактировать</a>
+            <a href="/articles" class="btn btn-secondary btn-sm">Назад</a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-8">
+                <p><strong>Авторы:</strong>
+                    {% for aa in article.article_authors|sort(attribute='author_order') %}
+                        {{ aa.author.last_name }} {{ aa.author.first_name }}{% if aa.author.middle_name %} {{ aa.author.middle_name }}{% endif %}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <p><strong>Журнал:</strong> {{ article.issue.journal.name }}</p>
+                <p><strong>Выпуск:</strong> №{{ article.issue.number }} ({{ article.issue.year }})</p>
+                <p><strong>Дата публикации:</strong> {{ article.publication_date }}</p>
+                <p><strong>Язык:</strong> {{ article.language }}</p>
+                <p><strong>Ключевые слова:</strong> {{ article.keywords }}</p>
+                <p><strong>Страниц:</strong> {{ article.pages or 'не указано' }}</p>
+                <p><strong>Тематики:</strong>
+                    {% for at in article.article_topics %}
+                        <span class="badge bg-primary">{{ at.topic.name }}</span>
+                    {% endfor %}
+                </p>
+                {% if article.full_text_link %}
+                <p><a href="{{ article.full_text_link }}" target="_blank" class="btn btn-outline-primary">📄 Открыть полный текст</a></p>
+                {% endif %}
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-light">
+                    <div class="card-header">Библиографическая ссылка</div>
+                    <div class="card-body">
+                        <p class="small">
+                            {{ article.article_authors|map(attribute='author')|map(attribute='last_name')|join(', ') }}.
+                            {{ article.title }} // {{ article.issue.journal.name }}.
+                            {{ article.issue.year }}. №{{ article.issue.number }}.
+                            С. {{ article.pages or 'не указано' }}.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

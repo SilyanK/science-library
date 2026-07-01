@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Поиск статей</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" action="/search">
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <input type="text" name="keyword" class="form-control" placeholder="Ключевое слово" value="{{ keyword }}">
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="year" class="form-select">
+                        <option value="">Все годы</option>
+                        {% for y in range(2025, 2015, -1) %}
+                        <option value="{{ y }}" {% if selected_year|string == y|string %}selected{% endif %}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <button type="submit" class="btn btn-success w-100">🔍 Найти</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if results %}
+<h4>Результаты поиска ({{ results|length }})</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Авторы</th>
+            <th>Журнал</th>
+            <th>Год</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for article in results %}
+        <tr>
+            <td>{{ article.title[:50] }}...</td>
+            <td>
+                {% for aa in article.article_authors %}
+                    {{ aa.author.last_name }}
+                {% endfor %}
+            </td>
+            <td>{{ article.issue.journal.name }}</td>
+            <td>{{ article.issue.year }}</td>
+            <td><a href="/article/{{ article.id }}" class="btn btn-sm btn-info">👁</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">Введите ключевое слово для поиска</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Журналы</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Издательство</th>
+            <th>ISSN</th>
+            <th>Тематика</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for journal in journals %}
+        <tr>
+            <td>{{ journal.name }}</td>
+            <td>{{ journal.publisher or '' }}</td>
+            <td>{{ journal.issn or '' }}</td>
+            <td>{{ journal.subject or '' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Авторы</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Фамилия</th>
+            <th>Имя</th>
+            <th>Отчество</th>
+            <th>Страна</th>
+            <th>Организация</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for author in authors %}
+        <tr>
+            <td>{{ author.last_name }}</td>
+            <td>{{ author.first_name }}</td>
+            <td>{{ author.middle_name or '' }}</td>
+            <td>{{ author.country or '' }}</td>
+            <td>{{ author.affiliation or '' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
