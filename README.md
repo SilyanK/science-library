@@ -35,7 +35,7 @@
 ### 1. Установить зависимости
 
 ```bash
-pip install flask flask-sqlalchemy flask-login werkzeug
+pip install -r requirements.txt
 ```
 
 ### 2. Инициализировать БД и заполнить тестовыми данными
